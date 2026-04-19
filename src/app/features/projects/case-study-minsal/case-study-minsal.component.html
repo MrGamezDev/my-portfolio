@@ -1,0 +1,88 @@
+@if (project(); as p) {
+  <article class="case-study section">
+    <div class="container">
+
+      <header class="case-study__header">
+        <div class="case-study__meta">
+          <span class="meta-chip meta-chip--org">
+            <i class="pi pi-building"></i> {{ p.organization }}
+          </span>
+          <span class="meta-chip meta-chip--status">
+            <i class="pi pi-circle-fill"></i> {{ 'cs.status.' + p.status | translate }}
+          </span>
+          <span class="meta-chip">
+            <i class="pi pi-calendar"></i>
+            {{ p.period.start }} → {{ p.period.end }}
+          </span>
+        </div>
+        <h1 class="case-study__title">{{ p.title }}</h1>
+        <p class="case-study__summary">{{ p.summary | localize }}</p>
+      </header>
+
+      <div class="case-study__body">
+        <div class="case-study__content">
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">01</span> {{ 'cs.problem' | translate }}
+            </h2>
+            <p class="cs-section__text">{{ p.problem | localize }}</p>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">02</span> {{ 'cs.solution' | translate }}
+            </h2>
+            <p class="cs-section__text">{{ p.solution | localize }}</p>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">03</span> {{ 'cs.workflow' | translate }}
+            </h2>
+            <div class="state-machine">
+              @for (state of workflowStates; track state.label) {
+                <div class="state-node" [attr.data-type]="state.type">
+                  <i [class]="'pi ' + state.icon"></i>
+                  <span>{{ state.label }}</span>
+                </div>
+                @if (!$last) {
+                  <div class="state-arrow">→</div>
+                }
+              }
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">04</span> {{ 'cs.impact' | translate }}
+            </h2>
+            <ul class="impact-list">
+              @for (item of (localeService.locale() === 'en' ? p.impact.en : p.impact.es); track item) {
+                <li class="impact-list__item">
+                  <i class="pi pi-check-circle impact-list__icon"></i>
+                  {{ item }}
+                </li>
+              }
+            </ul>
+          </section>
+
+        </div>
+
+        <aside class="case-study__sidebar">
+          <div class="sticky-sidebar">
+            <bg-architecture-diagram [layers]="p.architectureLayers" />
+            <div class="role-badge">
+              <i class="pi pi-user"></i>
+              <div>
+                <span class="role-badge__label">{{ 'cs.role' | translate }}</span>
+                <span class="role-badge__value">{{ p.role }}</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </article>
+}

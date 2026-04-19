@@ -1,0 +1,112 @@
+@if (project(); as p) {
+  <article class="case-study section">
+    <div class="container">
+
+      <!-- ── Page Header ──────────────────────────────────────────────────── -->
+      <header class="case-study__header">
+        <div class="case-study__meta">
+          <span class="meta-chip meta-chip--org">
+            <i class="pi pi-building"></i> {{ p.organization }}
+          </span>
+          <span class="meta-chip meta-chip--status">
+            <i class="pi pi-circle-fill"></i> {{ 'cs.status.' + p.status | translate }}
+          </span>
+          <span class="meta-chip">
+            <i class="pi pi-calendar"></i>
+            {{ p.period.start }} → {{ p.period.end }}
+          </span>
+        </div>
+        <h1 class="case-study__title">{{ p.title }}</h1>
+        <p class="case-study__summary">{{ p.summary | localize }}</p>
+      </header>
+
+      <div class="case-study__body">
+
+        <!-- ── LEFT COLUMN ──────────────────────────────────────────────── -->
+        <div class="case-study__content">
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">01</span>
+              {{ 'cs.problem' | translate }}
+            </h2>
+            <p class="cs-section__text">{{ p.problem | localize }}</p>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">02</span>
+              {{ 'cs.solution' | translate }}
+            </h2>
+            <p class="cs-section__text">{{ p.solution | localize }}</p>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">03</span>
+              {{ 'cs.impact' | translate }}
+            </h2>
+            <ul class="impact-list">
+              @for (item of (localeService.locale() === 'en' ? p.impact.en : p.impact.es); track item) {
+                <li class="impact-list__item">
+                  <i class="pi pi-check-circle impact-list__icon"></i>
+                  {{ item }}
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section class="cs-section">
+            <h2 class="cs-section__title">
+              <span class="cs-section__number">04</span>
+              {{ 'cs.stack' | translate }}
+            </h2>
+            <div class="stack-grid">
+              <div class="stack-group">
+                <h3 class="stack-group__label">{{ 'stack.frontend' | translate }}</h3>
+                @for (t of p.techStack.frontend; track t) {
+                  <span class="stack-pill stack-pill--frontend">{{ t }}</span>
+                }
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__label">{{ 'stack.backend' | translate }}</h3>
+                @for (t of p.techStack.backend; track t) {
+                  <span class="stack-pill stack-pill--backend">{{ t }}</span>
+                }
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__label">{{ 'stack.infrastructure' | translate }}</h3>
+                @for (t of p.techStack.infrastructure; track t) {
+                  <span class="stack-pill stack-pill--infra">{{ t }}</span>
+                }
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__label">{{ 'stack.databases' | translate }}</h3>
+                @for (t of p.techStack.databases; track t) {
+                  <span class="stack-pill stack-pill--db">{{ t }}</span>
+                }
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ── RIGHT COLUMN: Architecture Diagram ───────────────────────── -->
+        <aside class="case-study__sidebar">
+          <div class="sticky-sidebar">
+            <bg-architecture-diagram [layers]="p.architectureLayers" />
+
+            <div class="role-badge">
+              <i class="pi pi-user"></i>
+              <div>
+                <span class="role-badge__label">{{ 'cs.role' | translate }}</span>
+                <span class="role-badge__value">{{ p.role }}</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </article>
+}

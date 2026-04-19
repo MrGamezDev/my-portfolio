@@ -1,0 +1,268 @@
+.journey-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+}
+
+// ─── Era Timeline ─────────────────────────────────────────────────────────────
+.era-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.era-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.875rem 1.5rem;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-surface-2, #1e293b);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-muted);
+
+  &:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+
+  &--active {
+    border-color: var(--accent-primary);
+    background: rgba(129, 140, 248, 0.1);
+    color: var(--text-primary);
+
+    .era-node__version {
+      color: var(--accent-primary);
+    }
+  }
+
+  &--current .era-node__version {
+    color: var(--accent-green);
+  }
+
+  &__version {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  &__year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  &__badge {
+    position: absolute;
+    top: -0.625rem;
+    right: -0.625rem;
+    background: var(--accent-green);
+    color: #0a0f1e;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+.era-connector {
+  width: 40px;
+  height: 2px;
+  background: var(--border-color);
+  transition: background 0.3s;
+  flex-shrink: 0;
+
+  &--active {
+    background: var(--accent-primary);
+  }
+}
+
+// ─── Milestone Detail ─────────────────────────────────────────────────────────
+.milestone-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.milestone-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &__era-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+
+    &[data-era="modules-era"] {
+      background: rgba(251, 191, 36, 0.1);
+      color: var(--accent-amber);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+    &[data-era="standalone-era"] {
+      background: rgba(129, 140, 248, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+    &[data-era="zoneless-era"] {
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    color: var(--accent-primary);
+    font-weight: 500;
+  }
+
+  &__description {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+}
+
+.feature-section {
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &__item {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+
+    &--pro {
+      background: rgba(52, 211, 153, 0.05);
+      border-left-color: var(--accent-green);
+      color: var(--text-primary);
+    }
+
+    &--con {
+      background: rgba(251, 191, 36, 0.05);
+      border-left-color: var(--accent-amber);
+      color: var(--text-muted);
+    }
+  }
+}
+
+// ─── Code Panel ───────────────────────────────────────────────────────────────
+.milestone-code {
+  position: sticky;
+  top: 80px;
+}
+
+.snippet-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.snippet-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  background: var(--bg-surface-2, #1e293b);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &--active {
+    background: var(--code-bg, #0d1117);
+    color: var(--accent-primary);
+    border-color: var(--code-border, #30363d);
+  }
+
+  .pi { font-size: 0.75rem; }
+}
+
+.code-block {
+  border-radius: 0 8px 8px 8px;
+
+  &__header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--code-border, #30363d);
+  }
+
+  &__lang {
+    font-size: 0.75rem;
+    color: #8b949e;
+    font-family: var(--font-mono);
+  }
+
+  &__pre {
+    padding: 1.5rem;
+    margin: 0;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+
+    code {
+      color: var(--code-text, #e6edf3);
+    }
+  }
+}

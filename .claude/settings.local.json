@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /c/Users/Gamez/Documents/Proyecto/my-portafolio/src/app/core/domain/entities)",
+      "Bash(mkdir -p /c/Users/Gamez/Documents/Proyecto/my-portafolio/src/app/core/domain/repositories)",
+      "Bash(mkdir -p /c/Users/Gamez/Documents/Proyecto/my-portafolio/src/app/core/application/use-cases)",
+      "Bash(mkdir -p /c/Users/Gamez/Documents/Proyecto/my-portafolio/src/app/core/infrastructure/repositories)",
+      "Bash(mkdir -p /c/Users/Gamez/Documents/Proyecto/my-portafolio/src/app/core/infrastructure/data)"
+    ]
+  }
+}

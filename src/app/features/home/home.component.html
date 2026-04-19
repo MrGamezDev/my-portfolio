@@ -1,0 +1,107 @@
+<!-- ─── Hero Section ──────────────────────────────────────────────────────── -->
+<section class="hero section">
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__meta">
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          {{ 'hero.available' | translate }}
+        </span>
+      </div>
+
+      <h1 class="hero__title">
+        Brayan Gámez
+        <span class="hero__title--accent">{{ 'hero.role' | translate }}</span>
+        <span class="hero__title--sub">{{ 'hero.role.and' | translate }}</span>
+      </h1>
+
+      <p class="hero__description">{{ 'hero.description' | translate }}</p>
+
+      <!-- Tech badge strip -->
+      <div class="tech-badges">
+        @for (badge of techBadges; track badge.label) {
+          <span class="tech-badge">
+            <i [class]="'pi ' + badge.icon"></i>
+            {{ badge.label }}
+          </span>
+        }
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero__actions">
+        <p-button
+          [label]="'hero.cta.projects' | translate"
+          icon="pi pi-briefcase"
+          routerLink="/projects"
+          size="large"
+        />
+        <p-button
+          [label]="'hero.cta.journey' | translate"
+          icon="pi pi-code"
+          routerLink="/angular-journey"
+          severity="secondary"
+          [outlined]="true"
+          size="large"
+        />
+      </div>
+    </div>
+
+    <!-- Terminal decoration -->
+    <div class="hero__terminal" aria-hidden="true">
+      <div class="terminal-header">
+        <span class="terminal-dot terminal-dot--red"></span>
+        <span class="terminal-dot terminal-dot--yellow"></span>
+        <span class="terminal-dot terminal-dot--green"></span>
+        <span class="terminal-title">ng serve --configuration zoneless</span>
+      </div>
+      <div class="terminal-body">
+        <p><span class="t-green">✔</span> Browser application bundle generation complete.</p>
+        <p><span class="t-blue">ℹ</span> <span class="t-muted">Using provideExperimentalZonelessChangeDetection()</span></p>
+        <p><span class="t-green">✔</span> No Zone.js — Signals drive all updates.</p>
+        <p><span class="t-blue">ℹ</span> <span class="t-muted">Compiled successfully.</span></p>
+        <p class="t-muted">Angular Live Development Server is listening on localhost:4200</p>
+        <p class="terminal-cursor">▊</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Featured Projects ─────────────────────────────────────────────────── -->
+<section class="section featured-projects">
+  <div class="container">
+    <h2 class="section-title">{{ 'projects.featured.title' | translate }}</h2>
+    <p class="section-subtitle">{{ 'projects.featured.subtitle' | translate }}</p>
+
+    <div class="projects-grid">
+      @for (project of featuredProjects(); track project.id) {
+        <a [routerLink]="['/projects', project.slug.split('-').pop()]" class="project-card">
+          <div class="project-card__header">
+            <span class="project-card__org">{{ project.organization }}</span>
+            <span class="project-card__status" [attr.data-status]="project.status">
+              {{ project.status }}
+            </span>
+          </div>
+
+          <h3 class="project-card__title">{{ project.title }}</h3>
+          <p class="project-card__summary">{{ project.summary | localize }}</p>
+
+          <div class="project-card__tech">
+            @for (tech of project.techStack.frontend.slice(0, 3); track tech) {
+              <span class="tech-pill">{{ tech }}</span>
+            }
+            @for (tech of project.techStack.backend.slice(0, 2); track tech) {
+              <span class="tech-pill tech-pill--backend">{{ tech }}</span>
+            }
+          </div>
+
+          <div class="project-card__footer">
+            <span class="project-card__role">{{ project.role }}</span>
+            <span class="project-card__cta">
+              {{ 'projects.deepdive' | translate }} <i class="pi pi-arrow-right"></i>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+<section class="section">
+  <div class="container">
+    <!-- Header -->
+    <header class="journey-header">
+      <div class="journey-header__label">
+        <i class="pi pi-history"></i> {{ 'journey.label' | translate }}
+      </div>
+      <h1 class="section-title">{{ 'journey.title' | translate }}</h1>
+      <p class="section-subtitle">{{ 'journey.subtitle' | translate }}</p>
+    </header>
+
+    <!-- Era Selector -->
+    <div class="era-timeline">
+      @for (milestone of milestones(); track milestone.era; let i = $index) {
+        <button
+          class="era-node"
+          [class.era-node--active]="activeIndex() === i"
+          [class.era-node--current]="milestone.isCurrentEra"
+          (click)="selectMilestone(i)"
+          [attr.aria-pressed]="activeIndex() === i"
+        >
+          <span class="era-node__version">{{ milestone.version }}</span>
+          <span class="era-node__year">{{ milestone.year }}</span>
+          @if (milestone.isCurrentEra) {
+            <span class="era-node__badge">{{ 'journey.current' | translate }}</span>
+          }
+        </button>
+        @if (i < milestones().length - 1) {
+          <div class="era-connector" [class.era-connector--active]="activeIndex() > i"></div>
+        }
+      }
+    </div>
+
+    <!-- Active Milestone Detail -->
+    @if (activeMilestone(); as milestone) {
+      <div class="milestone-detail">
+        <!-- Left panel: info -->
+        <div class="milestone-info">
+          <div class="milestone-info__era-tag" [attr.data-era]="milestone.era">
+            {{ 'journey.era.' + milestone.era.replace('-era', '') | translate }}
+          </div>
+          <h2 class="milestone-info__title">{{ milestone.title }}</h2>
+          <p class="milestone-info__subtitle">{{ milestone.subtitle }}</p>
+          <p class="milestone-info__description">{{ milestone.description }}</p>
+
+          <!-- Key Features -->
+          <div class="feature-section">
+            <h3 class="feature-section__title">
+              <i class="pi pi-check-circle"></i> {{ 'journey.features' | translate }}
+            </h3>
+            <ul class="feature-list">
+              @for (feature of milestone.keyFeatures; track feature) {
+                <li class="feature-list__item feature-list__item--pro">{{ feature }}</li>
+              }
+            </ul>
+          </div>
+
+          <!-- Trade-offs -->
+          <div class="feature-section">
+            <h3 class="feature-section__title">
+              <i class="pi pi-exclamation-triangle"></i> {{ 'journey.tradeoffs' | translate }}
+            </h3>
+            <ul class="feature-list">
+              @for (tradeOff of milestone.tradeOffs; track tradeOff) {
+                <li class="feature-list__item feature-list__item--con">{{ tradeOff }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right panel: code -->
+        <div class="milestone-code">
+          <div class="snippet-tabs">
+            @for (snippet of milestone.codeSnippets; track snippet.label; let si = $index) {
+              <button
+                class="snippet-tab"
+                [class.snippet-tab--active]="activeSnippetIndex() === si"
+                (click)="selectSnippet(si)"
+              >
+                <i [class]="'pi pi-' + (snippet.language === 'typescript' ? 'code' : 'file')"></i>
+                {{ snippet.label }}
+              </button>
+            }
+          </div>
+
+          @if (activeSnippet(); as snippet) {
+            <div class="code-block">
+              <div class="code-block__header">
+                <span class="code-block__lang">{{ snippet.language }}</span>
+              </div>
+              <pre class="code-block__pre"><code>{{ snippet.code }}</code></pre>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,170 @@
+// ─── PrimeNG Core Styles ─────────────────────────────────────────────────────
+@import "primeicons/primeicons.css";
+
+// ─── CSS Custom Properties — Engineering Dashboard Theme ──────────────────────
+:root {
+  // Base scale
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  // Dashboard palette (light mode — overridden in .dark)
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --accent-primary: #6366f1;  // Indigo
+  --accent-green: #10b981;    // Emerald
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+}
+
+// ─── Dark Mode Overrides ─────────────────────────────────────────────────────
+.dark {
+  --bg-base: #0a0f1e;
+  --bg-surface: #0f172a;
+  --bg-surface-2: #1e293b;
+  --bg-surface-3: #273349;
+  --border-color: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8;  // Indigo-400
+  --accent-green: #34d399;    // Emerald-400
+  --accent-amber: #fbbf24;
+  --accent-red: #f87171;
+
+  // Terminal/code blocks
+  --code-bg: #0d1117;
+  --code-border: #30363d;
+  --code-text: #e6edf3;
+}
+
+// ─── Reset & Base ─────────────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+// ─── Typography ───────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+// ─── Utility classes ──────────────────────────────────────────────────────────
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+}
+
+// ─── Code block styling ───────────────────────────────────────────────────────
+.code-block {
+  background: var(--code-bg, #0d1117);
+  border: 1px solid var(--code-border, #30363d);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--code-text, #e6edf3);
+
+  .keyword  { color: #ff7b72; }
+  .string   { color: #a5d6ff; }
+  .comment  { color: #8b949e; font-style: italic; }
+  .type     { color: #79c0ff; }
+  .decorator { color: #ffa657; }
+  .variable { color: #e6edf3; }
+}
+
+// ─── Architecture diagram base ────────────────────────────────────────────────
+.arch-layer {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  background: var(--bg-surface-2, #1e293b);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+
+  &:hover {
+    border-color: var(--accent-primary);
+    transform: translateX(4px);
+  }
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+// ─── View Transitions ─────────────────────────────────────────────────────────
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 180ms ease-out fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 180ms ease-in fade-in;
+  }
+
+  @keyframes fade-out {
+    to { opacity: 0; transform: translateY(-4px); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+}
+
+// ─── Selection highlight ──────────────────────────────────────────────────────
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: var(--text-primary);
+}

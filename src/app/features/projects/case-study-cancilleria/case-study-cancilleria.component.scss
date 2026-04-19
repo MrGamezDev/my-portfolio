@@ -1,0 +1,219 @@
+.case-study {
+  &__header {
+    max-width: 780px;
+    margin-bottom: 3.5rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  &__summary {
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 3rem;
+    align-items: start;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  &__sidebar {
+    .sticky-sidebar {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+  }
+}
+
+// ─── Meta chips ───────────────────────────────────────────────────────────────
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-2, #1e293b);
+  color: var(--text-muted);
+
+  &--org {
+    border-color: rgba(129, 140, 248, 0.3);
+    color: var(--accent-primary);
+    background: rgba(129, 140, 248, 0.08);
+  }
+
+  &--status {
+    border-color: rgba(52, 211, 153, 0.3);
+    color: var(--accent-green);
+    background: rgba(52, 211, 153, 0.08);
+  }
+}
+
+// ─── Content Sections ─────────────────────────────────────────────────────────
+.cs-section {
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  &__number {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--accent-primary);
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    padding: 0.25rem 0.625rem;
+    border-radius: 6px;
+  }
+
+  &__text {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 0.9375rem;
+  }
+}
+
+// ─── Impact List ──────────────────────────────────────────────────────────────
+.impact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    background: rgba(52, 211, 153, 0.04);
+    border: 1px solid rgba(52, 211, 153, 0.15);
+    border-radius: 8px;
+    line-height: 1.6;
+  }
+
+  &__icon {
+    color: var(--accent-green);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Stack Grid ───────────────────────────────────────────────────────────────
+.stack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stack-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+}
+
+.stack-pill {
+  display: inline-block;
+  font-size: 0.8125rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  border: 1px solid;
+
+  &--frontend {
+    background: rgba(129, 140, 248, 0.08);
+    color: var(--accent-primary);
+    border-color: rgba(129, 140, 248, 0.2);
+  }
+  &--backend {
+    background: rgba(251, 191, 36, 0.08);
+    color: var(--accent-amber);
+    border-color: rgba(251, 191, 36, 0.2);
+  }
+  &--infra {
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--accent-green);
+    border-color: rgba(52, 211, 153, 0.2);
+  }
+  &--db {
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--accent-red);
+    border-color: rgba(248, 113, 113, 0.2);
+  }
+}
+
+// ─── Role Badge ───────────────────────────────────────────────────────────────
+.role-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-surface-2, #1e293b);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  .pi {
+    font-size: 1.25rem;
+    color: var(--accent-primary);
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  &__value {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
