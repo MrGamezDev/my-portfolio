@@ -43,7 +43,7 @@ export const APP_ROUTES: Routes = [
       {
         path: 'minsal',
         loadComponent: () =>
-          import('./features/projects/case-study-minsal/case-study-minsal.component').then(
+          import('./features/projects/case-asset-management/asset-management.component').then(
             m => m.CaseStudyMinsalComponent
           ),
         title: 'Case Study: MINSAL Medical Validation System',

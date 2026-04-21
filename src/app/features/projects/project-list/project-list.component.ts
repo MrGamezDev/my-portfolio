@@ -20,7 +20,7 @@ import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
           @for (project of projects(); track project.id) {
             <a [routerLink]="getRoute(project)" class="project-card">
               <span class="project-card__org">{{ project.organization }}</span>
-              <h2 class="project-card__title">{{ project.title }}</h2>
+              <h2 class="project-card__title">{{ project.title | localize}}</h2>
               <p class="project-card__summary">{{ project.summary | localize }}</p>
               <span class="project-card__cta">
                 {{ 'projects.readmore' | translate }} <i class="pi pi-arrow-right"></i>

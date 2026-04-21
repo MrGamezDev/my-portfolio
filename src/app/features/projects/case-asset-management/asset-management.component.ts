@@ -5,7 +5,6 @@
  */
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TitleCasePipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
@@ -20,12 +19,12 @@ interface WorkflowState {
 }
 
 @Component({
-  selector: 'bg-case-study-minsal',
+  selector: 'bg-asset-management',
   standalone: true,
-  imports: [TitleCasePipe, ArchitectureDiagramComponent, TranslatePipe, LocalizePipe],
+  imports: [ArchitectureDiagramComponent, TranslatePipe, LocalizePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './case-study-minsal.component.html',
-  styleUrl: './case-study-minsal.component.scss',
+  templateUrl: './asset-management.component.html',
+  styleUrl: './asset-management.component.scss',
 })
 export class CaseStudyMinsalComponent {
   private readonly useCase = inject(GetProjectsUseCase);

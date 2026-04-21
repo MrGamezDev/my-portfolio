@@ -11,8 +11,6 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
-import { TitleCasePipe } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { CardModule } from 'primeng/card';
 import { TimelineModule } from 'primeng/timeline';
@@ -25,7 +23,7 @@ import { LocaleService } from '../../../shared/services/locale.service';
 @Component({
   selector: 'bg-case-study-cancilleria',
   standalone: true,
-  imports: [TitleCasePipe, TagModule, CardModule, TimelineModule, ArchitectureDiagramComponent, TranslatePipe, LocalizePipe],
+  imports: [ TagModule, CardModule, TimelineModule, ArchitectureDiagramComponent, TranslatePipe, LocalizePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './case-study-cancilleria.component.html',
   styleUrl: './case-study-cancilleria.component.scss',

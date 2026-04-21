@@ -30,7 +30,7 @@ export interface ArchitectureLayer {
 export interface Project {
   readonly id: string;
   readonly slug: string;
-  readonly title: string;
+  readonly title: LocalizedString;
   readonly organization: string;
   readonly role: string;
   readonly period: { readonly start: string; readonly end: string | 'present' };

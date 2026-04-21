@@ -11,22 +11,22 @@ export const PROJECTS_DATA: readonly Project[] = [
   {
     id: 'cancilleria-hrm',
     slug: 'cancilleria-enterprise-platform',
-    title: 'Enterprise HR & Asset Management Platform',
+    title: ls('Enterprise HR & Asset Management Platform','Plataforma Empresarial de Gestión de Activos y Recursos Humanos'),
     organization: 'Ministerio de Relaciones Exteriores (Cancillería)',
     role: 'Fullstack Developer',
-    period: { start: '2023-01', end: '2024-06' },
+    period: { start: '2023-01', end: '2024-05' },
     status: 'production',
     category: 'public-sector',
     isFeatured: true,
 
     summary: ls(
-      'Unified platform replacing dispersed spreadsheet-based systems for managing employee records and institutional assets across multiple embassy offices.',
-      'Plataforma centralizada que reemplazó sistemas dispersos basados en hojas de cálculo para gestionar registros de empleados y activos institucionales en múltiples sedes diplomáticas.'
+      'Centralized platform developed to replace a legacy system, optimizing employee registration and data management for diplomatic representations and consulates.',
+      'Plataforma centralizada desarrollada para sustituir un sistema legacy, optimizando el registro de empleados y la gestión de datos para representaciones diplomáticas y consulares.'
     ),
 
     problem: ls(
-      'The Ministry managed employee data and physical assets through disconnected Excel files and legacy desktop tools spread across different departments and geographic locations. This caused data inconsistencies, audit failures, and an inability to produce consolidated reports in real time.',
-      'El Ministerio gestionaba datos de empleados y activos físicos a través de archivos Excel desconectados y herramientas de escritorio heredadas distribuidas entre distintos departamentos y ubicaciones geográficas. Esto generaba inconsistencias de datos, fallas en auditorías e incapacidad para producir informes consolidados en tiempo real.'
+      'The Ministry managed employee data through a fragmented ecosystem of legacy systems and siloed desktop applications distributed across multiple departments and geographic locations. This infrastructure led to significant data inconsistencies, audit failures, and an inability to produce real-time consolidated reporting. Furthermore, the absence of a Single Source of Truth (SSOT) meant that information across different platforms was frequently outdated and out of sync, hindering operational reliability and data-driven decision-making.',
+      'El Ministerio operaba bajo una infraestructura fragmentada, basada en sistemas legados y aplicaciones locales distribuidas en diversas dependencias y zonas geográficas. Esta descentralización provocaba graves inconsistencias en la información, vulnerabilidades en los procesos de auditoría y la imposibilidad de generar reportes consolidados en tiempo real. La falta de una Fuente Única de Verdad (Single Source of Truth) resultaba en datos desfasados y desincronizados, comprometiendo la integridad operativa y la toma de decisiones basada en evidencia.'
     ),
 
     solution: ls(
@@ -36,22 +36,22 @@ export const PROJECTS_DATA: readonly Project[] = [
 
     impact: {
       en: [
-        'Eliminated ~80% of manual data reconciliation workload across 3 departments',
-        'Reduced asset audit time from 5 business days to under 4 hours',
-        'Centralized access control with fine-grained permissions for 200+ staff members',
-        'Zero data loss during migration from legacy Excel-based records',
+        'Reduced data entry lead times by implementing a user-centric interface tailored to streamline workflows.',
+        'Deployed a dedicated audit schema to manage comprehensive transaction traceability and compliance monitoring.',
+        'Implemented a robust identity management system with granular, Role-Based Access Control (RBAC).',
+        'Successfully migrated data from legacy databases with zero data loss, maintaining absolute information integrity during the transition.',
       ],
       es: [
-        'Eliminó ~80% de la carga de trabajo de conciliación manual en 3 departamentos',
-        'Redujo el tiempo de auditoría de activos de 5 días hábiles a menos de 4 horas',
-        'Control de acceso centralizado con permisos granulares para más de 200 empleados',
-        'Cero pérdida de datos durante la migración desde registros legacy en Excel',
+        'Reducción de los tiempos de registro mediante una interfaz intuitiva centrada en la experiencia de usuario (UX).',
+        'Implementación de un esquema de auditoría dedicado (audit) para garantizar la trazabilidad completa de cada transacción.',
+        'Administración centralizada de identidades con permisos granulares basados en roles (RBAC) y perfiles definidos.',
+        'Ejecución de procesos de transición de datos desde sistemas legados con cero pérdida de integridad, asegurando la continuidad del negocio.',
       ],
     },
 
     techStack: {
       frontend: ['Angular 17', 'PrimeNG', 'RxJS', 'TypeScript'],
-      backend: ['Hasura GraphQL Engine', 'Node.js', 'NestJS'],
+      backend: ['Hasura GraphQL Engine'],
       infrastructure: ['Docker', 'Docker Compose', 'Nginx', 'Reverse Proxy'],
       databases: ['PostgreSQL 15'],
     },
@@ -68,17 +68,17 @@ export const PROJECTS_DATA: readonly Project[] = [
   {
     id: 'minsal-validation',
     slug: 'minsal-medical-validation',
-    title: 'Medical Document Validation Workflow System',
-    organization: 'Ministerio de Salud (MINSAL)',
-    role: 'Backend Developer',
-    period: { start: '2022-06', end: '2023-01' },
+    title: ls('Assets Management System','Sistema de Activo Fijo'),
+    organization: 'Ministerio de Relaciones Exteriores (Cancillería)',
+    role: 'Fullstack Developer',
+    period: { start: '2024-08', end: '2025-06' },
     status: 'production',
     category: 'public-sector',
     isFeatured: true,
 
     summary: ls(
-      'Streamlined multi-step validation pipeline for medical accreditation documents, reducing manual processing bottlenecks in the national health registry.',
-      'Pipeline de validación multi-etapa para documentos de acreditación médica, reduciendo los cuellos de botella de procesamiento manual en el registro nacional de salud.'
+      'Comprehensive asset management system for El Salvador Ministry of Foreign Affairs, automating the control of property and vehicle fleets across headquarters and diplomatic missions, ensuring full compliance with public regulations.',
+      'Sistema integral de gestión de activos diseñado para el Ministerio de Relaciones Exteriores de El Salvador, automatizando el control de bienes muebles y flota vehicular en sedes centrales y misiones diplomáticas, bajo estricto cumplimiento de la normativa pública.'
     ),
 
     problem: ls(
