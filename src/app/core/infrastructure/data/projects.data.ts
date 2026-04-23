@@ -82,13 +82,13 @@ export const PROJECTS_DATA: readonly Project[] = [
     ),
 
     problem: ls(
-      'Medical professionals submitting accreditation documents faced opaque, slow multi-stage validation processes with no status visibility. Staff manually tracked submissions in spreadsheets, creating processing delays of up to 3 weeks per application.',
-      'Los profesionales de salud que enviaban documentos de acreditación enfrentaban procesos de validación opacos y lentos sin visibilidad del estado. El personal hacía seguimiento manual en hojas de cálculo, generando demoras de hasta 3 semanas por solicitud.'
+      'The previous system had security vulnerabilities and technical limitations; due to recent changes, it was no longer able to adapt to current requirements.',
+      'El sistema anterior presentaba vulnerabilidades de seguridad y limitaciones técnicas; debido a cambios recientes en los requerimientos, ya no lograba adaptarse a las necesidades actuales de la institución.'
     ),
 
     solution: ls(
-      'Built a RESTful Node.js service with Sequelize ORM that modeled the validation workflow as a state machine. Implemented event-driven status transitions, automated notification emails at each stage, and an admin dashboard for queue management.',
-      'Se construyó un servicio Node.js RESTful con Sequelize ORM que modela el flujo de validación como una máquina de estados. Se implementaron transiciones de estado orientadas a eventos, notificaciones automáticas por correo en cada etapa y un panel de administración para gestión de colas.'
+      'A new Angular-based system was developed, leveraging modern tools to implement robust authorization workflows, advanced reporting, and accessibility enhancements, along with new sections providing more granular detail.',
+      'Se desarrolló un nuevo sistema basado en Angular que integra herramientas avanzadas para implementar flujos de autorización, sistemas de reportería moderna y mejoras significativas en la accesibilidad. Además, se incorporaron nuevas secciones con un mayor nivel de detalle para optimizar la experiencia del usuario.'
     ),
 
     impact: {
@@ -107,17 +107,16 @@ export const PROJECTS_DATA: readonly Project[] = [
     },
 
     techStack: {
-      frontend: ['Angular 15', 'Bootstrap 5'],
-      backend: ['Node.js 18', 'Express.js', 'Sequelize ORM'],
+      frontend: ['Angular 15', 'PrimeNG'],
+      backend: ['Hasura Graphql'],
       infrastructure: ['Linux Ubuntu Server', 'PM2', 'Nginx'],
-      databases: ['PostgreSQL 14', 'Redis (session cache)'],
+      databases: ['PostgreSQL 15'],
     },
     architectureLayers: [
       { name: 'Client', technology: 'Angular 15', description: 'Form-driven SPA for document submission and real-time status tracking.', icon: 'pi-desktop' },
-      { name: 'API Gateway', technology: 'Nginx + PM2', description: 'Load balancer with process management for Node.js cluster.', icon: 'pi-server' },
-      { name: 'Validation Engine', technology: 'Node.js + Express', description: 'State-machine-based workflow engine with event-driven transitions.', icon: 'pi-cog' },
-      { name: 'ORM Layer', technology: 'Sequelize 6', description: 'Model-driven DB access with migrations, scopes and hooks for audit logging.', icon: 'pi-table' },
-      { name: 'Database', technology: 'PostgreSQL 14 + Redis', description: 'PostgreSQL for persistent state; Redis for session and queue caching.', icon: 'pi-database' },
+      { name: 'Reverse Proxy', technology: 'Nginx', description: 'Load balancer with process management for Node.js cluster.', icon: 'pi-server' },
+      { name: 'Hasura Graphql', technology: 'GraphQL Engine', description: 'State-machine-based workflow engine with event-driven transitions.', icon: 'pi-cog' },
+      { name: 'Database', technology: 'PostgreSQL 15', description: 'PostgreSQL for persistent state', icon: 'pi-database' },
     ],
     coverImage: 'assets/images/minsal-cover.webp',
   },
